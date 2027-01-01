@@ -33,8 +33,11 @@ use bevy::{
 use itertools::Itertools;
 
 pub mod asset_loaders;
+mod links;
 mod obstacles;
 mod updater;
+
+pub use links::{LinkedPath, NavMeshLink, PathSegment};
 
 /// Prelude for imports
 pub mod prelude {
@@ -45,7 +48,9 @@ pub mod prelude {
         CachableObstacle, ManagedNavMesh, NAVMESH_BUILD_DURATION, NavMeshSettings, NavMeshStatus,
         NavMeshUpdateMode, NavMeshUpdateModeBlocking, NavmeshUpdaterPlugin,
     };
-    pub use crate::{NavMesh, Triangulation, VleueNavigatorPlugin};
+    pub use crate::{
+        LinkedPath, NavMesh, NavMeshLink, PathSegment, Triangulation, VleueNavigatorPlugin,
+    };
     #[cfg(feature = "debug-with-gizmos")]
     pub use crate::{NavMeshDebug, NavMeshesDebug};
 }
